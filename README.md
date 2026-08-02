@@ -1,59 +1,134 @@
-# Neofi
+<h1 align='center'>Neofi</h1>
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.18.
+> Site fictício sobre ser o futuro da conexão, segurança e escalabilidade em tecnologia blockchain.
 
-## Development server
+![site em funcionamento](/src/assets/images/website-working.png)
 
-To start a local development server, run:
+## Pré-requisitos
+Para rodar este projeto é necessário ter:
+  
+  - Uma IDE de sua preferência.
+  - <a href='https://git-scm.com/'>Git</a> 
+  - <a href='https://nodejs.org/pt-br/download'>Node</a>
+  - <a href='https://www.npmjs.com/'>Npm</a> 
+  - <a href='https://angular.dev/tools/cli/setup-local'>Angular CLI</a> 
 
-```bash
-ng serve
-```
+## Instalando o Git
+Entre no site oficial do [Git](https://git-scm.com/install/) e siga os passos para o seu respectivo sistema operacional.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalando o Node / Npm
+> Este comando abaixo funciona tanto no **terminal do Linux** quanto no **git bash** no Windows.
 
 ```bash
-ng generate --help
+# Baixar e instalar o nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+
+# Carregar o nvm sem precisar reiniciar o terminal
+\. "$HOME/.nvm/nvm.sh"
+
+# Baixar e instalar o Node.js:
+nvm install 24
+
+# Verifique a versão do Node.js:
+node -v # Deve exibir "v24.14.0".
+
+# Verificar a versão do npm:
+npm -v # Deve imprimir "11.9.0".
 ```
 
-## Building
-
-To build the project run:
-
+## Instalando Angular CLI
+Com Npm instalado rode este comando no terminal:
 ```bash
-ng build
+# Instalando o angular globalmente(-g)
+npm install -g @angular/cli
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Como rodar o projeto
+1. Clone este repositório.
+2. Abra o terminal dentro da pasta do projeto.
+3. instale as dependências do projeto com o comando `` npm i ``.
+4. Inicie o projeto com o comando `` ng serve -o `` para rodar localmente.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+## Estrutura das pastas
+```
+.
+├── .vscode/
+│   ├── extensions.json
+│   ├── launch.json
+│   ├── mcp.json
+│   ├── settings.json
+│   └── tasks.json
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   │   ├── blockchain-technology-section/
+│   │   │   ├── faq-section/
+│   │   │   ├── features-section/
+│   │   │   ├── footer/
+│   │   │   ├── header/
+│   │   │   ├── hero-section/
+│   │   │   ├── partner-section/
+│   │   │   ├── revolutonary-section/
+│   │   │   └── statistics-section/
+│   │   ├── services/
+│   │   ├── app.config.ts
+│   │   ├── app.html
+│   │   ├── app.routes.ts
+│   │   ├── app.scss
+│   │   └── app.spec.ts
+│   ├── assets/
+│   │   ├── icons/
+│   │   │   ├── icon-arrow-right.svg
+│   │   │   ├── icon-blockchain.svg
+│   │   │   ├── icon-close.svg
+│   │   │   ├── icon-connectivity.svg
+│   │   │   ├── icon-decentralization.svg
+│   │   │   ├── icon-email.svg
+│   │   │   ├── icon-play.svg
+│   │   │   ├── icon-plus-sign.svg
+│   │   │   ├── icon-scalability.svg
+│   │   │   ├── icon-security.svg
+│   │   │   ├── icon-ubiquity.svg
+│   │   │   ├── icon-user.svg
+│   │   │   ├── logo-neofi.svg
+│   │   │   ├── logo-partner-1.svg
+│   │   │   ├── logo-partner-2.svg
+│   │   │   ├── logo-partner-3.svg
+│   │   │   ├── logo-partner-4.svg
+│   │   │   └── logo-partner-5.svg
+│   │   └── images/
+│   │       ├── hero-image.png
+│   │       ├── image-blockchain-technology.png
+│   │       └── website-working.png
+│   ├── environments/
+│   │   ├── environment.development.ts
+│   │   └── environment.ts
+│   ├── styles/
+│   │   ├── _mixins.scss
+│   │   └── _styles.scss
+│   ├── index.html
+│   └── main.ts
+├── .editorconfig
+├── .gitignore
+├── .prettierrc
+├── angular.json
+├── image.png
+├── LICENSE
+├── package-lock.json
+├── package.json
+├── README.md
+├── tsconfig.app.json
+├── tsconfig.json
+└── tsconfig.spec.json
 ```
 
-## Running end-to-end tests
+## Ferramentas utilizadas
+![Angular logo](/src/assets/icons/angular-logo.svg)
+![Vite logo](/src/assets/icons/vite-logo.svg)
+![Vitest logo](/src/assets/icons/vitest-logo.svg)
+![Html logo](/src/assets/icons/html-logo.svg)
+![Sass logo](/src/assets/icons/sass-logo.svg)
+![Typescript logo](/src/assets/icons/typescript-logo.svg)
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Licença
+Este projeto é de uso acadêmico e não possui fins comerciais.
