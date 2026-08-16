@@ -53,7 +53,7 @@ export class Header implements OnInit {
         localStorage.setItem('token', x.token)
         // Código que redireciona o usuário depois de logar com o google
         this._ngZone.run(() => {
-          this.router.navigate(['/loggedIn'])
+          this.router.navigate(['/logged-in'])
         })
       },
       (error: any) => {

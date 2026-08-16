@@ -18,12 +18,13 @@ export class HeaderOauth2 {
     this.isModalOpen = !this.isModalOpen
   }
 
-  userInfo?: userInfo
+  userInfo?: userInfo | null
 
   constructor(private readonly googleApi: GoogleApi) {
     googleApi.userProfileSubject.subscribe(info => {
       this.userInfo = info
     })
+
   }
 
   login() {

@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc'
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 const oAtuhConfig: AuthConfig = {
     issuer: 'https://accounts.google.com',
@@ -21,13 +22,13 @@ export interface userInfo {
 }
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class GoogleApi {
 
-    userProfileSubject = new Subject<userInfo>()
-  
-    constructor(private readonly oAuthService: OAuthService) {
+    userProfileSubject = new BehaviorSubject<userInfo | null>(null)
+
+    constructor(private readonly oAuthService: OAuthService, private ngZone: NgZone, private router: Router) {
         oAuthService.configure(oAtuhConfig)
         oAuthService.loadDiscoveryDocument().then(() => {
             oAuthService.tryLoginImplicitFlow().then(() => {
@@ -36,24 +37,26 @@ export class GoogleApi {
                         console.log(JSON.stringify(userProfile));
                         this.userProfileSubject.next(userProfile as userInfo)
                         this.isLoggedIn()
+                        this.ngZone.run(() => {
+                            this.router.navigate(['logged-in'])
+                        })
                     })
                 }
-                
+
             })
         })
     }
 
     login() {
-        sessionStorage.length
         this.oAuthService.initLoginFlow()
     }
 
-    isLoggedIn():boolean {
+    isLoggedIn(): boolean {
         return this.oAuthService.hasValidAccessToken()
     }
 
     signOut() {
         this.oAuthService.logOut()
     }
-    
+
 }
