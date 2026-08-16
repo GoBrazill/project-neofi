@@ -13,5 +13,6 @@ export const routes: Routes = [
         path: 'logged-in',
         component: LoggedInPage,
         title: 'Neofi - Logged In',
+        canActivate: [authorizedGuard]
     }
 ];
