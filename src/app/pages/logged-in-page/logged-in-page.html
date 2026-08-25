@@ -1,7 +1,9 @@
 <section>
     <h1>Você está logado!</h1>
     
-    <img src={{userInfo?.info?.picture}} alt="">
-    <p>Olá {{userInfo?.info?.name}}</p>
-    <p>Com o email {{userInfo?.info?.email}}</p>
+    <div class="user-info-wrapper">
+        <img [src]='userInfo()?.info?.picture' alt="user profile picture" crossorigin="anonymous">
+        <p>Olá {{userInfo()?.info?.name}}</p>
+        <p>Com o email {{userInfo()?.info?.email}}</p>
+    </div>
 </section>

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { GoogleApi, userInfo } from '../../services/google-api';
+import { Component, signal } from '@angular/core';
+import { GoogleApi } from '../../services/google-api';
+import { UserInfo } from '../../interfaces/user-info';
 
 @Component({
   selector: 'app-logged-in-page',
@@ -8,11 +9,16 @@ import { GoogleApi, userInfo } from '../../services/google-api';
   styleUrl: './logged-in-page.scss',
 })
 export class LoggedInPage {
-  userInfo?: userInfo | null
+  userInfo = signal<UserInfo | null>(null)
 
-  constructor (private googleApi : GoogleApi) {
+  constructor(private readonly googleApi: GoogleApi) {
+    const cachedUser = localStorage.getItem('google token')
+    if (cachedUser) {
+      this.userInfo.set(JSON.parse(cachedUser))
+    }
+
     googleApi.userProfileSubject.subscribe(info => {
-      this.userInfo = info
+      this.userInfo.set(info)
     })
   }
 

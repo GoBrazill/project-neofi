@@ -12,6 +12,7 @@ header {
     }
 
     .logo-wrapper {
+        cursor: pointer;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -21,16 +22,26 @@ header {
         font-size: 22px;
     }
 
-    .btn-wrapper-alt-1 {
+    .wrapper-alt-1 {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 16px;
+        gap: 1rem;
+
+        img {
+            object-fit: cover;
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+        }
+
+        button {
+            padding: 8px 24px;
+        }
     }
 
-    .btn-wrapper-alt-1>button {
-        padding: 8px 24px;
-    }
 
     .btn-primary {
         color: #000;
@@ -46,6 +57,7 @@ header {
         border-radius: 40px;
         background-color: var(--clr-green);
     }
+
 }
 
 #modal {

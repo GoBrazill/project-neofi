@@ -1,11 +1,11 @@
 <header>
-    <div class="logo-wrapper">
+    <div class="logo-wrapper" routerLink="/">
         <img src="/assets/icons/logo-neofi.svg" alt="">
         <p>NeoFi</p>
     </div>
     <div class="nav-header">
         <ul>
-            <li><a class="is-active" href="">Home</a></li>
+            <li><a class="is-active" routerLink="/">Home</a></li>
         </ul>
         <ul>
             <li><a href="">Features</a></li>
@@ -17,10 +17,19 @@
             <li><a href="">FAQ</a></li>
         </ul>
     </div>
-    <div class="btn-wrapper-alt-1">
-        <button class="btn-secondary" (click)="toggleModal()">Login</button>
-        <button class="btn-primary" (click)="printLocalStorage()">Try For Free</button>
-    </div>
+    @if(isLoggedIn()) {
+        <div class="wrapper-alt-1">
+            <button class="btn-secondary" (click)="signOut()">Sign out</button>
+            <img [src]='userInfo()?.info?.picture' alt="user profile picture" crossorigin="anonymous">
+        </div>
+
+    } @else {
+        <div class="wrapper-alt-1">
+            <button class="btn-secondary" (click)="toggleModal()">Login</button>
+            <button class="btn-primary" (click)="getLocalStorage()">Try For Free</button>
+        </div>
+    }
+
 </header>
 
 <div id="modal" [class.modal-visible]="isModalOpen">
@@ -30,13 +39,14 @@
             <img src="/assets/icons/icon-user.svg" alt="">
             <input type="text" placeholder="Nome">
         </label>
-        
+
         <label class="input-container">
             <img src="/assets/icons/icon-email.svg" alt="">
             <input type="email" placeholder="Email">
         </label>
-        
-        <button (click)="login()" id="google-btn"><img src="/assets/icons/icon-google.svg" alt="">Continuar com o Google</button>
+
+        <button (click)="login()" id="google-btn"><img src="/assets/icons/icon-google.svg" alt="">Continuar com o
+            Google</button>
         <!-- <button (click)="signOut()" id="sign-out-btn">Deslogar</button> -->
     </fieldset>
 </div>

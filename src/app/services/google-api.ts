@@ -1,7 +1,8 @@
 import { Injectable, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc'
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
+import { UserInfo } from '../interfaces/user-info';
 
 const oAtuhConfig: AuthConfig = {
     issuer: 'https://accounts.google.com',
@@ -11,31 +12,26 @@ const oAtuhConfig: AuthConfig = {
     scope: 'openid profile email'
 }
 
-export interface userInfo {
-    info: {
-        sub: string,
-        email: string,
-        name: string,
-        picture: string
-    }
-
-}
 
 @Injectable({
     providedIn: 'root',
 })
 export class GoogleApi {
 
-    userProfileSubject = new BehaviorSubject<userInfo | null>(null)
-
+    userProfileSubject = new BehaviorSubject<UserInfo | null>(null)
+    
     constructor(private readonly oAuthService: OAuthService, private ngZone: NgZone, private router: Router) {
         oAuthService.configure(oAtuhConfig)
         oAuthService.loadDiscoveryDocument().then(() => {
             oAuthService.tryLoginImplicitFlow().then(() => {
                 if (oAuthService.hasValidAccessToken()) {
                     oAuthService.loadUserProfile().then((userProfile) => {
-                        console.log(JSON.stringify(userProfile));
-                        this.userProfileSubject.next(userProfile as userInfo)
+                        
+                        let userString = JSON.stringify(userProfile) 
+                        this.userProfileSubject.next(userProfile as UserInfo)
+                        localStorage.setItem('google token', userString)
+                        console.log(userString);
+                        
                         this.isLoggedIn()
                         this.ngZone.run(() => {
                             this.router.navigate(['logged-in'])
@@ -46,17 +42,29 @@ export class GoogleApi {
             })
         })
     }
+    getLocalStorage() {
+        return localStorage.getItem('google token')
+    }
+    
+    isLoggedIn(): boolean {
+        if(this.getLocalStorage() && this.oAuthService.hasValidAccessToken()) {
+            return true
+        } 
+
+        return false
+    }
 
     login() {
         this.oAuthService.initLoginFlow()
     }
 
-    isLoggedIn(): boolean {
-        return this.oAuthService.hasValidAccessToken()
-    }
-
     signOut() {
+        localStorage.clear()
         this.oAuthService.logOut()
+
+        this.ngZone.run(() => {
+            this.router.navigate([''])
+        })
     }
 
 }

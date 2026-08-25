@@ -1,28 +1,28 @@
-import { Component } from '@angular/core';
-import { GoogleApi, userInfo } from '../../services/google-api';
+import { Component, NgZone, signal } from '@angular/core';
+import { GoogleApi } from '../../services/google-api';
+import { RouterLink } from "@angular/router";
+import { UserInfo } from '../../interfaces/user-info';
 
 @Component({
   selector: 'app-header-oauth2',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './header-oauth2.html',
   styleUrl: './header-oauth2.scss',
 })
 export class HeaderOauth2 {
-  isModalOpen = false
 
-  printLocalStorage = () => {
-    console.log(localStorage.getItem);
-  }
+  userInfo = signal<UserInfo | null>(null)
 
-  toggleModal = () => {
-    this.isModalOpen = !this.isModalOpen
-  }
+  constructor(private readonly googleApi: GoogleApi, private readonly ngZone: NgZone) {
+    const cachedUser = localStorage.getItem('google token')
+    if (cachedUser) {
+      this.userInfo.set(JSON.parse(cachedUser))
+    }
 
-  userInfo?: userInfo | null
-
-  constructor(private readonly googleApi: GoogleApi) {
     googleApi.userProfileSubject.subscribe(info => {
-      this.userInfo = info
+      ngZone.run(() => {
+        this.userInfo.set(info)
+      })
     })
 
   }
@@ -37,5 +37,15 @@ export class HeaderOauth2 {
 
   signOut() {
     this.googleApi.signOut()
+  }
+
+  getLocalStorage() {
+    alert(this.googleApi.getLocalStorage())
+  }
+
+  isModalOpen = false
+
+  toggleModal = () => {
+    this.isModalOpen = !this.isModalOpen
   }
 }
